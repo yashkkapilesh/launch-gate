@@ -1,3 +1,4 @@
+import { enhanceHtml } from './presentation.js';
 // Self-contained HTML report with a strict CSP and no scripts.
 // Layout: a launch-orange band with the call as the title and the key figures, then the
 // mission-control console (countdown clock and one station per check, each lighting
@@ -65,7 +66,7 @@ const tag = (c) => `<span class="tag ${c === 'no-go' ? 'nogo' : c}">${CALL_LABEL
 /**
  * @param {import('../gate.js').Report} r
  */
-export function renderHtml(r) {
+function raw_renderHtml(r) {
   const h = headline(r);
   const { go, hold, nogo, total } = r.counts;
   const at = r.launch.at ? formatDate(new Date(r.launch.at)) : '';
@@ -287,3 +288,5 @@ footer{margin-top:64px;padding-top:24px;padding-bottom:48px;border-top:1px solid
 table,thead,tbody,tr,td{display:block}thead{display:none}tr{border-bottom:1px solid var(--rule);padding:14px 0}td{border:0;padding:0!important;width:auto!important}td.call{margin-bottom:6px}td.ev{margin-top:10px}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 `;
+
+export function renderHtml(...args) { return enhanceHtml(raw_renderHtml(...args)); }

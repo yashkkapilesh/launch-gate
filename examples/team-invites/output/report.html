@@ -102,8 +102,8 @@ table,thead,tbody,tr,td{display:block}thead{display:none}tr{border-bottom:1px so
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 
 </style>
-</head>
-<body>
+<style>.report-index{position:sticky;top:0;z-index:20;background:var(--bg,var(--paper,var(--ground,#fff)));color:var(--ink,#18251e);border-bottom:1px solid var(--rule,#dce2da);padding:12px max(5vw,16px);font:400 14px/1.45 var(--sans,system-ui,sans-serif)}h2[id]{scroll-margin-top:110px}.report-index summary{cursor:pointer;font-size:13px;min-height:36px;align-items:center}.report-index-links{display:flex;gap:8px 24px;flex-wrap:wrap;padding:5px 0}.report-index-links a{text-decoration:none;border-bottom:1px solid transparent;padding:7px 0;min-height:34px}.report-index-links a:hover{border-color:currentColor}.report-index a:focus-visible,.report-skip:focus-visible{outline:2px solid currentColor;outline-offset:4px}.report-skip{position:fixed;top:-100px;left:16px;z-index:100;background:white;color:#15261c;padding:14px 18px}.report-skip:focus{top:12px}@media(min-width:800px){.report-index summary{display:flex}}@media(max-width:799px){.report-index-links{max-height:190px;overflow:auto;display:grid;grid-template-columns:1fr 1fr;gap:4px 20px}.report-index summary{display:flex}.report-index a{overflow-wrap:anywhere}}@media print{.report-index,.report-skip{display:none!important}thead{display:table-header-group}tr,figure{break-inside:avoid}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}</style></head>
+<body><a class="report-skip" href="#report-section-1">Skip to results</a><details class="report-index" open><summary>On this page</summary><nav class="report-index-links" aria-label="Report sections"><a href="#report-section-1">What holds the launch</a><a href="#report-section-2">Go</a><a href="#report-section-3">How the calls are made</a></nav></details>
 <header class="band is-nogo">
 <div class="wrap">
 <p class="meta"><b>launch-gate</b> report for Team invites 2.4.0, Growth squad</p>
@@ -173,15 +173,15 @@ table,thead,tbody,tr,td{display:block}thead{display:none}tr{border-bottom:1px so
 </div>
 </section>
 <main class="wrap">
-<section class="block"><h2>What holds the launch</h2>
+<section class="block"><h2 id="report-section-1">What holds the launch</h2>
 <p class="intro">Required stations that called no-go block the launch. Holds are warnings or advisory checks.</p>
-<div class="table"><table><thead><tr><th class="call">Call</th><th>Station, result and fix</th><th class="ev">Evidence</th></tr></thead><tbody>
+<div class="table"><table><thead><tr><th class="call" scope="col">Call</th><th scope="col">Station, result and fix</th><th class="ev" scope="col">Evidence</th></tr></thead><tbody>
 <tr><td class="call"><span class="tag nogo">NO-GO</span></td><td class="finding"><p class="what"><b>Rollback plan</b></p><p>Missing section: owner</p><p class="fix">Add &quot;owner&quot; section to docs/rollback/team-invites.md.</p></td><td class="ev"><ul><li><code>docs/rollback/team-invites.md</code></li></ul></td></tr>
 <tr><td class="call"><span class="tag nogo">NO-GO</span></td><td class="finding"><p class="what"><b>Owner sign-off</b></p><p>Waiting on @acme/support</p><p class="fix">Get sign-off from @acme/support and record it in launch/approvals.yml.</p></td><td class="ev"><ul><li><code>launch/approvals.yml:8</code><span>- owner: &quot;@acme/support&quot;</span></li><li><code>.github/CODEOWNERS:6</code><span>/support/ @acme/support</span></li></ul></td></tr>
 <tr><td class="call"><span class="tag hold">HOLD</span></td><td class="finding"><p class="what"><b>Support macros</b></p><p>3 macros, none about &quot;expired&quot; and &quot;seat&quot;</p><p class="fix">Add a macro covering expired and seat.</p></td><td class="ev"><ul><li><code>support/macros/team-invites.md</code></li></ul></td></tr>
 </tbody></table></div></section>
-<section class="block"><h2>Go</h2>
-<div class="table"><table class="go"><thead><tr><th class="call">Call</th><th>Station and result</th><th class="ev">Evidence</th></tr></thead><tbody>
+<section class="block"><h2 id="report-section-2">Go</h2>
+<div class="table"><table class="go"><thead><tr><th class="call" scope="col">Call</th><th scope="col">Station and result</th><th class="ev" scope="col">Evidence</th></tr></thead><tbody>
 <tr><td class="call"><span class="tag go">GO</span></td><td><b>Feature flag</b><span class="sub">&quot;team_invites&quot; defined in config/flags.json, default off</span></td><td class="ev"><code>config/flags.json:4</code></td></tr>
 <tr><td class="call"><span class="tag go">GO</span></td><td><b>Tracking events</b><span class="sub">All 3 events found in code</span></td><td class="ev"><code>src/invites/invites.ts:9</code></td></tr>
 <tr><td class="call"><span class="tag go">GO</span></td><td><b>Help centre page</b><span class="sub">docs/team-invites.md, 131 words</span></td><td class="ev"><code>docs/team-invites.md</code></td></tr>
@@ -191,7 +191,7 @@ table,thead,tbody,tr,td{display:block}thead{display:none}tr{border-bottom:1px so
 <tr><td class="call"><span class="tag go">GO</span></td><td><b>Status page note</b><span class="sub">docs/status/team-invites.md exists</span></td><td class="ev"><code>docs/status/team-invites.md</code></td></tr>
 </tbody></table></div></section>
 
-<section class="block how"><h2>How the calls are made</h2>
+<section class="block how"><h2 id="report-section-3">How the calls are made</h2>
 <p>Each station is a deterministic check of the repository against <code>launch.yml</code>. A check that passes calls <b>GO</b>. A failed required check calls <b>NO-GO</b> and blocks the launch. A warning, or a failed advisory check, calls <b>HOLD</b>. Launch readiness is the number of stations that are go. Version 2.4.0 came from launch.yml.</p>
 </section>
 </main>
