@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "launch-gate",
+          "version": "0.1.0",
+          "informationUri": "https://github.com/yashkkapilesh/launch-gate",
+          "rules": [
+            {
+              "id": "feature-flag",
+              "name": "feature-flag",
+              "shortDescription": {
+                "text": "launch-gate feature-flag check"
+              }
+            },
+            {
+              "id": "tracking-events",
+              "name": "tracking-events",
+              "shortDescription": {
+                "text": "launch-gate tracking-events check"
+              }
+            },
+            {
+              "id": "docs",
+              "name": "docs",
+              "shortDescription": {
+                "text": "launch-gate docs check"
+              }
+            },
+            {
+              "id": "changelog",
+              "name": "changelog",
+              "shortDescription": {
+                "text": "launch-gate changelog check"
+              }
+            },
+            {
+              "id": "support-macros",
+              "name": "support-macros",
+              "shortDescription": {
+                "text": "launch-gate support-macros check"
+              }
+            },
+            {
+              "id": "rollback-plan",
+              "name": "rollback-plan",
+              "shortDescription": {
+                "text": "launch-gate rollback-plan check"
+              }
+            },
+            {
+              "id": "owners",
+              "name": "owners",
+              "shortDescription": {
+                "text": "launch-gate owners check"
+              }
+            },
+            {
+              "id": "tests",
+              "name": "tests",
+              "shortDescription": {
+                "text": "launch-gate tests check"
+              }
+            },
+            {
+              "id": "grep",
+              "name": "grep",
+              "shortDescription": {
+                "text": "launch-gate grep check"
+              }
+            },
+            {
+              "id": "file-exists",
+              "name": "file-exists",
+              "shortDescription": {
+                "text": "launch-gate file-exists check"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "support-macros",
+          "level": "warning",
+          "message": {
+            "text": "Support macros: 3 macros, none about \"expired\" and \"seat\". Add a macro covering expired and seat."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "support/macros/team-invites.md"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "rollback-plan",
+          "level": "error",
+          "message": {
+            "text": "Rollback plan: Missing section: owner. Add \"owner\" section to docs/rollback/team-invites.md."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docs/rollback/team-invites.md"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "owners",
+          "level": "error",
+          "message": {
+            "text": "Owner sign-off: Waiting on @acme/support. Get sign-off from @acme/support and record it in launch/approvals.yml."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "launch/approvals.yml"
+                },
+                "region": {
+                  "startLine": 8
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

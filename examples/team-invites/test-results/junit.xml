@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="invites" tests="14" failures="0" errors="0">
+  <testsuite name="sendInvite" tests="6" failures="0" errors="0" skipped="0" time="0.41"/>
+  <testsuite name="acceptInvite" tests="5" failures="0" errors="0" skipped="0" time="0.33"/>
+  <testsuite name="revokeInvite" tests="3" failures="0" errors="0" skipped="0" time="0.12"/>
+</testsuites>

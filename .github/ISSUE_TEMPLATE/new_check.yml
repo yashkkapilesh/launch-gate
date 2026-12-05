@@ -1,0 +1,27 @@
+name: New check type
+description: Propose a new station for the go/no-go board
+labels: [check]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Check type name
+      placeholder: "pricing-page, legal-review, status-page, feature-flag-rollout..."
+    validations:
+      required: true
+  - type: textarea
+    id: rule
+    attributes:
+      label: What exactly makes it GO, HOLD and NO-GO?
+      description: It must be deterministic and read only files in the repo (or a file CI wrote).
+    validations:
+      required: true
+  - type: textarea
+    id: config
+    attributes:
+      label: Example launch.yml entry
+      render: yaml
+  - type: textarea
+    id: evidence
+    attributes:
+      label: What evidence (file and line) should it report?

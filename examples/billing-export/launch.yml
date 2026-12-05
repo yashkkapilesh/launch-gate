@@ -1,0 +1,25 @@
+# A launch where every station is go.
+launch: Billing export
+version: 1.8.0
+launch_at: 2026-12-08T15:00:00Z
+
+checks:
+  - type: feature-flag
+    name: Feature flag
+    flag: billing_export
+    paths: [src]
+  - type: tracking-events
+    name: Tracking events
+    events: [billing_export_downloaded]
+  - type: docs
+    name: Docs page
+    path: docs/billing-export.md
+    min_words: 40
+  - type: changelog
+    name: Changelog entry
+  - type: owners
+    name: Code owners
+    paths: [src/]
+  - type: tests
+    name: Tests passing
+    report: test-results/results.tap

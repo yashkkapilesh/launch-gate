@@ -1,0 +1,25 @@
+# .github/workflows/launch-gate.yml
+# Gate release tags on launch readiness, and show the board on every PR that touches the launch.
+name: Launch gate
+on:
+  push:
+    tags: ['v*']
+  pull_request:
+    paths: ['launch.yml', 'docs/**', 'CHANGELOG.md', 'support/**', 'launch/**']
+permissions:
+  contents: read
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0           # for docs checks with changed_since
+      # Run your tests first and write JUnit so the "tests" station can read it, e.g.:
+      # - run: node --test --test-reporter=junit --test-reporter-destination=test-results/junit.xml
+      - uses: yashkkapilesh/launch-gate@v0.1.0
+        with:
+          html-file: launch-report/report.html
+          card-file: launch-report/card.svg
+          # On pull requests, report without failing; on tags, NO-GO fails the release.
+          fail-on-no-go: ${{ startsWith(github.ref, 'refs/tags/') }}

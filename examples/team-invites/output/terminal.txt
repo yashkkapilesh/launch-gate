@@ -1,0 +1,26 @@
+launch-gate  Team invites 2.4.0  launch Thu 10 Dec 2026, 17:00 UTC
+
+No-go: rollback plan and owner sign-off hold the launch
+Launch readiness 7/10. 7 go, 1 hold, 2 no-go. T-4d 18h 30m, countdown holding.
+
+  Call    Station             Evidence
+  NO-GO   Rollback plan       Missing section: owner
+                              docs/rollback/team-invites.md
+  NO-GO   Owner sign-off      Waiting on @acme/support
+                              launch/approvals.yml:8
+  HOLD    Support macros      3 macros, none about "expired" and "seat"
+                              support/macros/team-invites.md
+  GO      Feature flag        "team_invites" defined in config/flags.json,
+                              default off
+  GO      Tracking events     All 3 events found in code
+  GO      Help centre page    docs/team-invites.md, 131 words
+  GO      Changelog entry     2.4.0 entry with 2 items
+  GO      Tests passing       14 tests, 0 failures
+  GO      No debug logging    No "console.log" in src/invites
+  GO      Status page note    docs/status/team-invites.md exists
+
+Before launch
+  Rollback plan     Add "owner" section to docs/rollback/team-invites.md.
+  Owner sign-off    Get sign-off from @acme/support and record it in
+                    launch/approvals.yml.
+  Support macros    Add a macro covering expired and seat.

@@ -1,0 +1,6 @@
+{
+  "name": "launch-gate",
+  "description": "Launch readiness in CI. Write a launch.yml checklist and launch-gate checks it against your repo: feature flag, tracking events, docs, changelog, support macros, rollback plan, CODEOWNERS sign-off, tests. A go/no-go board with evidence, a readiness badge and a non-zero exit to gate release tags. Local, zero deps.",
+  "topics": ["product-management", "launch", "release-management", "go-no-go", "readiness", "checklist", "github-actions", "ci", "feature-flags", "codeowners", "changelog", "cli"],
+  "homepage": ""
+}

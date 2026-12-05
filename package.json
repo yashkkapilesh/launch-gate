@@ -1,0 +1,25 @@
+{
+  "name": "launch-gate",
+  "version": "0.1.0",
+  "description": "Launch readiness in CI. A launch.yml checklist checked against your repo: feature flag, tracking events, docs, changelog, support macros, rollback plan, owner sign-off, tests. GO / NO-GO with evidence, a badge, and a non-zero exit to gate release tags.",
+  "type": "module",
+  "bin": { "launch-gate": "bin/launch-gate.js" },
+  "main": "./src/index.js",
+  "exports": { ".": "./src/index.js", "./package.json": "./package.json" },
+  "files": ["bin/", "src/", "skill/", "examples/team-invites/", "action.yml", "README.md", "LICENSE", "CHANGELOG.md"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test",
+    "lint": "node scripts/lint.js",
+    "check": "npm run lint && npm test",
+    "examples": "node scripts/build-examples.js",
+    "demo": "node bin/launch-gate.js demo"
+  },
+  "keywords": ["launch", "release", "readiness", "checklist", "go-no-go", "ci", "github-action", "product-management", "release-management", "feature-flags", "changelog", "codeowners"],
+  "author": "yashkkapilesh",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/yashkkapilesh/launch-gate.git" },
+  "bugs": { "url": "https://github.com/yashkkapilesh/launch-gate/issues" },
+  "homepage": "https://github.com/yashkkapilesh/launch-gate#readme",
+  "publishConfig": { "access": "public", "provenance": true }
+}

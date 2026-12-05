@@ -1,0 +1,10 @@
+{
+  "flags": {
+    "checkout_v2": { "default": true, "owner": "@acme/payments" },
+    "team_invites": {
+      "default": false,
+      "owner": "@acme/growth",
+      "description": "Admins can invite teammates by email"
+    }
+  }
+}

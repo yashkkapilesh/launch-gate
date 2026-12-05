@@ -1,0 +1,12 @@
+launch-gate  Billing export 1.8.0  launch Tue 8 Dec 2026, 15:00 UTC
+
+Go for launch: all 6 stations are go
+Launch readiness 6/6. 6 go, 0 hold, 0 no-go. T-2d 16h 30m.
+
+  Call    Station             Evidence
+  GO      Feature flag        "billing_export" found in 1 place
+  GO      Tracking events     "billing_export_downloaded" found in code
+  GO      Docs page           docs/billing-export.md, 46 words
+  GO      Changelog entry     1.8.0 entry with 1 item
+  GO      Code owners         1 path owned by @acme/billing
+  GO      Tests passing       3 tests, 0 failures

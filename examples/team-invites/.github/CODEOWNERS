@@ -1,0 +1,6 @@
+# Default owners
+*                      @acme/platform
+
+/src/invites/          @acme/growth
+/docs/                 @acme/docs
+/support/              @acme/support

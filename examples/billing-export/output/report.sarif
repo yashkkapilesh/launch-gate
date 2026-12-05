@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "launch-gate",
+          "version": "0.1.0",
+          "informationUri": "https://github.com/yashkkapilesh/launch-gate",
+          "rules": [
+            {
+              "id": "feature-flag",
+              "name": "feature-flag",
+              "shortDescription": {
+                "text": "launch-gate feature-flag check"
+              }
+            },
+            {
+              "id": "tracking-events",
+              "name": "tracking-events",
+              "shortDescription": {
+                "text": "launch-gate tracking-events check"
+              }
+            },
+            {
+              "id": "docs",
+              "name": "docs",
+              "shortDescription": {
+                "text": "launch-gate docs check"
+              }
+            },
+            {
+              "id": "changelog",
+              "name": "changelog",
+              "shortDescription": {
+                "text": "launch-gate changelog check"
+              }
+            },
+            {
+              "id": "owners",
+              "name": "owners",
+              "shortDescription": {
+                "text": "launch-gate owners check"
+              }
+            },
+            {
+              "id": "tests",
+              "name": "tests",
+              "shortDescription": {
+                "text": "launch-gate tests check"
+              }
+            }
+          ]
+        }
+      },
+      "results": []
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+# launch-gate checklist for the Team invites launch.
+# Run: npx launch-gate check examples/team-invites
+launch: Team invites
+version: 2.4.0
+launch_at: 2026-12-10T17:00:00Z
+owner: Growth squad
+
+checks:
+  - type: feature-flag
+    name: Feature flag
+    flag: team_invites
+    defined_in: config/flags.json
+    default_off: true
+
+  - type: tracking-events
+    name: Tracking events
+    events: [invite_sent, invite_accepted, invite_revoked]
+    paths: [src]
+
+  - type: docs
+    name: Help centre page
+    path: docs/team-invites.md
+    mentions: [invite, expire, admin]
+
+  - type: changelog
+    name: Changelog entry
+    mentions: invites
+
+  - type: support-macros
+    name: Support macros
+    path: support/macros/team-invites.md
+    min: 3
+    mentions: [expired, resend, seat]
+
+  - type: rollback-plan
+    name: Rollback plan
+    path: docs/rollback/team-invites.md
+    sections: [trigger, steps, owner]
+
+  - type: owners
+    name: Owner sign-off
+    paths: [src/invites/, docs/team-invites.md, support/macros/]
+    approvals: launch/approvals.yml
+
+  - type: tests
+    name: Tests passing
+    report: test-results/junit.xml
+    min_tests: 10
+
+  - type: grep
+    name: No debug logging
+    pattern: console.log
+    expect: absent
+    paths: [src/invites]
+
+  - type: file-exists
+    name: Status page note
+    path: docs/status/team-invites.md
+    required: false

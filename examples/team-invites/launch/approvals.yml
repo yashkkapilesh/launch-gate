@@ -1,0 +1,10 @@
+# Launch sign-off for Team invites 2.4.0
+- owner: "@acme/growth"
+  approved: true
+  date: 2026-12-03
+- owner: "@acme/docs"
+  approved: true
+  date: 2026-12-04
+- owner: "@acme/support"
+  approved: false
+  note: Waiting on macros for expired links

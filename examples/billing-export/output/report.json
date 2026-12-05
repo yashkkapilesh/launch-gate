@@ -1,0 +1,135 @@
+{
+  "tool": "launch-gate",
+  "toolVersion": "0.1.0",
+  "launch": {
+    "name": "Billing export",
+    "version": "1.8.0",
+    "versionSource": "launch.yml",
+    "at": "2026-12-08T15:00:00.000Z",
+    "owner": "",
+    "config": "launch.yml"
+  },
+  "now": "2026-12-05T22:30:00.000Z",
+  "countdown": {
+    "sign": "-",
+    "days": 2,
+    "hours": 16,
+    "minutes": 30,
+    "ms": 232200000,
+    "clock": "T-02:16:30",
+    "short": "T-2d 16h 30m"
+  },
+  "stations": [
+    {
+      "id": "feature-flag",
+      "type": "feature-flag",
+      "name": "Feature flag",
+      "required": true,
+      "call": "go",
+      "outcome": "pass",
+      "summary": "\"billing_export\" found in 1 place",
+      "evidence": [
+        {
+          "file": "src/export.js",
+          "line": 2,
+          "text": "if (!flags.isEnabled('billing_export')) return null;"
+        }
+      ],
+      "fix": ""
+    },
+    {
+      "id": "tracking-events",
+      "type": "tracking-events",
+      "name": "Tracking events",
+      "required": true,
+      "call": "go",
+      "outcome": "pass",
+      "summary": "\"billing_export_downloaded\" found in code",
+      "evidence": [
+        {
+          "file": "src/export.js",
+          "line": 3,
+          "text": "track('billing_export_downloaded', { accountId: account.id });"
+        }
+      ],
+      "fix": ""
+    },
+    {
+      "id": "docs",
+      "type": "docs",
+      "name": "Docs page",
+      "required": true,
+      "call": "go",
+      "outcome": "pass",
+      "summary": "docs/billing-export.md, 46 words",
+      "evidence": [
+        {
+          "file": "docs/billing-export.md"
+        }
+      ],
+      "fix": ""
+    },
+    {
+      "id": "changelog",
+      "type": "changelog",
+      "name": "Changelog entry",
+      "required": true,
+      "call": "go",
+      "outcome": "pass",
+      "summary": "1.8.0 entry with 1 item",
+      "evidence": [
+        {
+          "file": "CHANGELOG.md",
+          "line": 3,
+          "text": "## [1.8.0] - 2026-12-08"
+        }
+      ],
+      "fix": ""
+    },
+    {
+      "id": "owners",
+      "type": "owners",
+      "name": "Code owners",
+      "required": true,
+      "call": "go",
+      "outcome": "pass",
+      "summary": "1 path owned by @acme/billing",
+      "evidence": [
+        {
+          "file": ".github/CODEOWNERS",
+          "line": 1,
+          "text": "* @acme/billing"
+        }
+      ],
+      "fix": ""
+    },
+    {
+      "id": "tests",
+      "type": "tests",
+      "name": "Tests passing",
+      "required": true,
+      "call": "go",
+      "outcome": "pass",
+      "summary": "3 tests, 0 failures",
+      "evidence": [
+        {
+          "file": "test-results/results.tap"
+        }
+      ],
+      "fix": ""
+    }
+  ],
+  "counts": {
+    "go": 6,
+    "hold": 0,
+    "nogo": 0,
+    "total": 6
+  },
+  "readiness": {
+    "go": 6,
+    "total": 6,
+    "percent": 100
+  },
+  "verdict": "go",
+  "strict": false
+}

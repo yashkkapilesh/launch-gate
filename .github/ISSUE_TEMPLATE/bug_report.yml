@@ -1,0 +1,27 @@
+name: Bug report
+description: Something went wrong (wrong call, missed evidence, crash, bad rendering)
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: The command you ran and its output (launch-gate check --format json helps).
+    validations:
+      required: true
+  - type: textarea
+    id: config
+    attributes:
+      label: The check from launch.yml
+      render: yaml
+  - type: textarea
+    id: expected
+    attributes:
+      label: What call did you expect, and why?
+  - type: input
+    id: version
+    attributes:
+      label: launch-gate version and Node version
+      placeholder: "launch-gate 0.1.0, node 22.x, ubuntu-latest"
+    validations:
+      required: true

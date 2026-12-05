@@ -1,0 +1,117 @@
+name: 'launch-gate: launch readiness in CI'
+description: 'Poll every station in launch.yml (flag, tracking, docs, changelog, macros, rollback plan, sign-off, tests) and fail the job on NO-GO.'
+author: 'yashkkapilesh'
+branding:
+  icon: 'flag'
+  color: 'orange'
+
+inputs:
+  directory:
+    description: 'Repository directory to check.'
+    required: false
+    default: '.'
+  config:
+    description: 'Path to launch.yml (default: auto-discovered in the directory).'
+    required: false
+    default: ''
+  strict:
+    description: 'Treat HOLD as NO-GO (true/false).'
+    required: false
+    default: 'false'
+  fail-under:
+    description: 'Also fail when fewer than this many stations are go (empty = off).'
+    required: false
+    default: ''
+  html-file:
+    description: 'Optional path for the HTML report.'
+    required: false
+    default: ''
+  card-file:
+    description: 'Optional path for the SVG share card.'
+    required: false
+    default: ''
+  badge-file:
+    description: 'Optional path for a shields.io endpoint badge JSON.'
+    required: false
+    default: ''
+  sarif-file:
+    description: 'Optional path for a SARIF report (upload it with github/codeql-action/upload-sarif).'
+    required: false
+    default: ''
+  annotations:
+    description: 'Print NO-GO and HOLD stations as workflow annotations (true/false).'
+    required: false
+    default: 'true'
+  step-summary:
+    description: 'Write the Markdown report to the job summary (true/false).'
+    required: false
+    default: 'true'
+  fail-on-no-go:
+    description: 'Fail the step on NO-GO (true/false).'
+    required: false
+    default: 'true'
+  node-version:
+    description: 'Node.js version.'
+    required: false
+    default: '20'
+
+outputs:
+  verdict:
+    description: 'go or no-go'
+    value: ${{ steps.gate.outputs.verdict }}
+  readiness:
+    description: 'Stations that are go, as "7/10".'
+    value: ${{ steps.gate.outputs.readiness }}
+  exit-code:
+    description: '0 go, 1 no-go, 2 configuration error.'
+    value: ${{ steps.gate.outputs.exit-code }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Set up Node.js
+      uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+      with:
+        node-version: ${{ inputs.node-version }}
+
+    - name: Run launch-gate
+      id: gate
+      shell: bash
+      env:
+        INPUT_DIRECTORY: ${{ inputs.directory }}
+        INPUT_CONFIG: ${{ inputs.config }}
+        INPUT_STRICT: ${{ inputs.strict }}
+        INPUT_FAIL_UNDER: ${{ inputs.fail-under }}
+        INPUT_HTML: ${{ inputs.html-file }}
+        INPUT_CARD: ${{ inputs.card-file }}
+        INPUT_BADGE: ${{ inputs.badge-file }}
+        INPUT_SARIF: ${{ inputs.sarif-file }}
+        INPUT_ANNOTATIONS: ${{ inputs.annotations }}
+        INPUT_SUMMARY: ${{ inputs.step-summary }}
+      run: |
+        args=(check "$INPUT_DIRECTORY" --no-color)
+        if [ -n "$INPUT_CONFIG" ]; then args+=(--config "$INPUT_CONFIG"); fi
+        if [ "$INPUT_STRICT" = "true" ]; then args+=(--strict); fi
+        if [ -n "$INPUT_FAIL_UNDER" ]; then args+=(--fail-under "$INPUT_FAIL_UNDER"); fi
+        if [ -n "$INPUT_HTML" ]; then args+=(--html "$INPUT_HTML"); fi
+        if [ -n "$INPUT_CARD" ]; then args+=(--card "$INPUT_CARD"); fi
+        if [ -n "$INPUT_BADGE" ]; then args+=(--badge "$INPUT_BADGE"); fi
+        if [ "$INPUT_SUMMARY" = "true" ]; then args+=(--summary); fi
+        set +e
+        node "$GITHUB_ACTION_PATH/bin/launch-gate.js" "${args[@]}"
+        code=$?
+        if [ "$INPUT_ANNOTATIONS" = "true" ] && [ "$code" != "2" ]; then
+          GITHUB_OUTPUT=/dev/null node "$GITHUB_ACTION_PATH/bin/launch-gate.js" check "$INPUT_DIRECTORY" ${INPUT_CONFIG:+--config "$INPUT_CONFIG"} --format github
+        fi
+        if [ -n "$INPUT_SARIF" ] && [ "$code" != "2" ]; then
+          GITHUB_OUTPUT=/dev/null node "$GITHUB_ACTION_PATH/bin/launch-gate.js" check "$INPUT_DIRECTORY" ${INPUT_CONFIG:+--config "$INPUT_CONFIG"} --format sarif --output "$INPUT_SARIF"
+        fi
+        set -e
+        echo "exit-code=$code" >> "$GITHUB_OUTPUT"
+
+    - name: Fail on NO-GO
+      if: ${{ inputs.fail-on-no-go == 'true' }}
+      shell: bash
+      env:
+        CODE: ${{ steps.gate.outputs.exit-code }}
+      run: exit "${CODE:-2}"

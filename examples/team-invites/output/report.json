@@ -1,0 +1,206 @@
+{
+  "tool": "launch-gate",
+  "toolVersion": "0.1.0",
+  "launch": {
+    "name": "Team invites",
+    "version": "2.4.0",
+    "versionSource": "launch.yml",
+    "at": "2026-12-10T17:00:00.000Z",
+    "owner": "Growth squad",
+    "config": "launch.yml"
+  },
+  "now": "2026-12-05T22:30:00.000Z",
+  "countdown": {
+    "sign": "-",
+    "days": 4,
+    "hours": 18,
+    "minutes": 30,
+    "ms": 412200000,
+    "clock": "T-04:18:30",
+    "short": "T-4d 18h 30m"
+  },
+  "stations": [
+    {
+      "id": "feature-flag",
+      "type": "feature-flag",
+      "name": "Feature flag",
+      "required": true,
+      "call": "go",
+      "outcome": "pass",
+      "summary": "\"team_invites\" defined in config/flags.json, default off",
+      "evidence": [
+        {
+          "file": "config/flags.json",
+          "line": 4,
+          "text": "\"team_invites\": {"
+        }
+      ],
+      "fix": ""
+    },
+    {
+      "id": "tracking-events",
+      "type": "tracking-events",
+      "name": "Tracking events",
+      "required": true,
+      "call": "go",
+      "outcome": "pass",
+      "summary": "All 3 events found in code",
+      "evidence": [
+        {
+          "file": "src/invites/invites.ts",
+          "line": 9,
+          "text": "track('invite_sent', { workspaceId: workspace.id, role });"
+        },
+        {
+          "file": "src/invites/invites.ts",
+          "line": 17,
+          "text": "track('invite_accepted', { workspaceId: invite.workspace.id });"
+        },
+        {
+          "file": "src/invites/invites.ts",
+          "line": 22,
+          "text": "track('invite_revoked', { workspaceId: invite.workspace.id });"
+        }
+      ],
+      "fix": ""
+    },
+    {
+      "id": "docs",
+      "type": "docs",
+      "name": "Help centre page",
+      "required": true,
+      "call": "go",
+      "outcome": "pass",
+      "summary": "docs/team-invites.md, 131 words",
+      "evidence": [
+        {
+          "file": "docs/team-invites.md"
+        }
+      ],
+      "fix": ""
+    },
+    {
+      "id": "changelog",
+      "type": "changelog",
+      "name": "Changelog entry",
+      "required": true,
+      "call": "go",
+      "outcome": "pass",
+      "summary": "2.4.0 entry with 2 items",
+      "evidence": [
+        {
+          "file": "CHANGELOG.md",
+          "line": 3,
+          "text": "## [2.4.0] - 2026-12-10"
+        }
+      ],
+      "fix": ""
+    },
+    {
+      "id": "support-macros",
+      "type": "support-macros",
+      "name": "Support macros",
+      "required": true,
+      "call": "hold",
+      "outcome": "warn",
+      "summary": "3 macros, none about \"expired\" and \"seat\"",
+      "evidence": [
+        {
+          "file": "support/macros/team-invites.md"
+        }
+      ],
+      "fix": "Add a macro covering expired and seat."
+    },
+    {
+      "id": "rollback-plan",
+      "type": "rollback-plan",
+      "name": "Rollback plan",
+      "required": true,
+      "call": "no-go",
+      "outcome": "fail",
+      "summary": "Missing section: owner",
+      "evidence": [
+        {
+          "file": "docs/rollback/team-invites.md"
+        }
+      ],
+      "fix": "Add \"owner\" section to docs/rollback/team-invites.md."
+    },
+    {
+      "id": "owners",
+      "type": "owners",
+      "name": "Owner sign-off",
+      "required": true,
+      "call": "no-go",
+      "outcome": "fail",
+      "summary": "Waiting on @acme/support",
+      "evidence": [
+        {
+          "file": "launch/approvals.yml",
+          "line": 8,
+          "text": "- owner: \"@acme/support\""
+        },
+        {
+          "file": ".github/CODEOWNERS",
+          "line": 6,
+          "text": "/support/ @acme/support"
+        }
+      ],
+      "fix": "Get sign-off from @acme/support and record it in launch/approvals.yml."
+    },
+    {
+      "id": "tests",
+      "type": "tests",
+      "name": "Tests passing",
+      "required": true,
+      "call": "go",
+      "outcome": "pass",
+      "summary": "14 tests, 0 failures",
+      "evidence": [
+        {
+          "file": "test-results/junit.xml"
+        }
+      ],
+      "fix": ""
+    },
+    {
+      "id": "grep",
+      "type": "grep",
+      "name": "No debug logging",
+      "required": true,
+      "call": "go",
+      "outcome": "pass",
+      "summary": "No \"console.log\" in src/invites",
+      "evidence": [],
+      "fix": ""
+    },
+    {
+      "id": "file-exists",
+      "type": "file-exists",
+      "name": "Status page note",
+      "required": false,
+      "call": "go",
+      "outcome": "pass",
+      "summary": "docs/status/team-invites.md exists",
+      "evidence": [
+        {
+          "file": "docs/status/team-invites.md"
+        }
+      ],
+      "fix": ""
+    }
+  ],
+  "counts": {
+    "go": 7,
+    "hold": 1,
+    "nogo": 2,
+    "total": 10
+  },
+  "readiness": {
+    "go": 7,
+    "total": 10,
+    "percent": 70
+  },
+  "verdict": "no-go",
+  "strict": false
+}
