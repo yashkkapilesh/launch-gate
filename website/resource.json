@@ -1,0 +1,17 @@
+{
+  "id": "launch-gate",
+  "title": "Launch Gate",
+  "category": "planning-launch-operations",
+  "summary": "Know what is holding the release.",
+  "useCase": "Check launch readiness against repository evidence: feature flags, tracking, documentation, rollback plans, approvals and tests.",
+  "output": "An evidence-backed go/no-go board, fixes, HTML and Markdown reports, SARIF, a share card and CI gate.",
+  "platform": "Node CLI + GitHub Action",
+  "type": "tool",
+  "rank": -61,
+  "helpers": [],
+  "image": "assets/tools/launch-gate-900.webp",
+  "imageAlt": "Conceptual editorial cover for Launch Gate.",
+  "repository": "https://github.com/yashkkapilesh/launch-gate",
+  "download": "downloads/tools/launch-gate-source.zip",
+  "page": "resources/launch-gate.html"
+}
